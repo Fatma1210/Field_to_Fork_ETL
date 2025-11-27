@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: raw                  
+    description: "Raw Source Tables"
+    database: FAO_DB
+    schema: raw
+    tables:
+      - name: PRICES_DATA
+      - name: PRODUCTION_DATA
+      - name: TRADE_DATA
+
