@@ -1,0 +1,138 @@
+version: 2
+
+models:
+
+  - name: fact_prices
+    description: "Aggregated average prices by country, product, indicator, and year."
+    columns:
+      - name: country_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('staging_prices')
+              field: country_id
+
+      - name: product_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('staging_prices')
+              field: product_id
+
+      - name: price_indicator
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['LCU', 'USD', 'SLC']
+
+      - name: year
+        tests:
+          - not_null
+
+      - name: avg_price_value
+        tests:
+          - not_null
+          - positive_values
+
+  - name: fact_production
+    description: "Standardized and aggregated production data with unit conversions."
+    columns:
+      - name: country_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('staging_production')
+              field: country_id
+
+      - name: product_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('staging_production')
+              field: product_id
+
+      - name: production_indicator_name
+        description: "FAO production element (e.g., Yield, Production, Area Harvested)"
+        tests:
+          - not_null
+
+      - name: year
+        tests:
+          - not_null
+
+      - name: original_unit
+        tests:
+          - not_null
+
+      - name: standardized_unit
+        tests:
+          - not_null
+          - accepted_values:
+              values: [
+                "animals",
+                "kg",
+                "hectares",
+                "kg_per_hectare",
+                "count_per_animal",
+                "unknown"
+              ]
+
+      - name: year_production_value
+        tests:
+          - not_null
+          - positive_values
+
+      - name: cumulative_production_value
+        tests:
+          - not_null
+          - positive_values
+
+  - name: fact_trade
+    description: "Standardized import/export trade values by country and product."
+    columns:
+      - name: country_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('staging_trade')
+              field: country_id
+
+      - name: product_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('staging_trade')
+              field: product_id
+
+      - name: trade_type
+        description: "Import or Export"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Import', 'Export']
+
+      - name: year
+        tests:
+          - not_null
+
+      - name: standardized_unit
+        tests:
+          - not_null
+          - accepted_values:
+              values: [
+                "kg",
+                "animals",
+                "usd",
+                "kcal",
+                "unknown"
+              ]
+
+      - name: trade_value
+        tests:
+          - not_null
+          - positive_values
+
+      - name: cumulative_trade_value
+        tests:
+          - not_null
+          - positive_values

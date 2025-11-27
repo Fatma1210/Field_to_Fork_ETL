@@ -1,0 +1,118 @@
+version: 2
+
+models:
+  - name: staging_prices
+    description: "Cleaned and standardized FAOSTAT prices data."
+    columns:
+      - name: country_id
+        tests:
+          - not_null
+
+      - name: country
+        tests:
+          - not_null
+
+      - name: product_id
+        tests:
+          - not_null
+
+      - name: product_name
+        tests:
+          - not_null
+
+      - name: price_indicator
+        description: "Price indicator normalized to LCU, USD, or SLC."
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["LCU", "USD", "SLC"]
+
+      - name: year
+        tests:
+          - not_null
+
+      - name: unit
+        tests:
+          - not_null
+
+      - name: value
+        tests:
+          - not_null
+
+  - name: staging_production
+    description: "Cleaned and standardized FAOSTAT production data."
+    columns:
+      - name: country_id
+        tests:
+          - not_null
+
+      - name: country
+        tests:
+          - not_null
+
+      - name: product_id
+        tests:
+          - not_null
+
+      - name: product_name
+        tests:
+          - not_null
+
+      - name: production_indicator_id
+        tests:
+          - not_null
+
+      - name: production_indicator
+        tests:
+          - not_null
+
+      - name: year
+        tests:
+          - not_null
+
+      - name: unit
+        tests:
+          - not_null
+
+      - name: value
+        tests:
+          - not_null
+
+  - name: staging_trade
+    description: "Cleaned and standardized FAOSTAT trade data."
+    columns:
+      - name: country_id
+        tests:
+          - not_null
+
+      - name: country
+        tests:
+          - not_null
+
+      - name: product_id
+        tests:
+          - not_null
+
+      - name: product_name
+        tests:
+          - not_null
+
+      - name: trade_type
+        description: "Normalized import/export indicator."
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["Import", "Export"]
+
+      - name: year
+        tests:
+          - not_null
+
+      - name: value
+        tests:
+          - not_null
+          - positive_values
+
+      - name: unit
+        tests:
+          - not_null
